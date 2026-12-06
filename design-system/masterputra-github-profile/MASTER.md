@@ -10,7 +10,7 @@
 - **Dials:** `ENERGY 2 / RHYTHM 2 / MOTION 2`
   - **ENERGY 2:** One clear focal point (`MasterPutra.` + live BTC/USD 15m candle terminal), calm Swiss surfaces everywhere else.
   - **RHYTHM 2:** Consistent card grammar differentiated by hierarchy (Featured 2-column pipeline card `01 Polymarket BTC 15m`, 4 numbered project cards `02..05`, 2-column `BLOCK #5` Milestones & Credentials card, `52-week` Activity + Top 4 Languages card).
-  - **MOTION 2:** Cards, charts, and badges stay static; motion is limited to two intentional elements: the Signal-Orange contribution snake (`Platane/snk`) under Activity and the footer's `10s` CSS crossfade + `7px` masked vertical glide between both signature quotes (with `@media (prefers-reduced-motion: reduce)` fallback).
+  - **MOTION 2:** Cards, charts, and badges stay static; motion is limited to two intentional elements: the Signal-Orange contribution snake (`Platane/snk`) under Activity and the footer's `35s` CSS crossfade + `7px` masked vertical glide cycling through all 7 signature quotes (`5s` each, with `@media (prefers-reduced-motion: reduce)` fallback).
 
 ## 2. Color Tokens (WCAG AA >= 4.5:1 Verified)
 

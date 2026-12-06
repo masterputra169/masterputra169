@@ -918,6 +918,17 @@ def stats_card(t, s, W):
 
 
 # ── footer ───────────────────────────────────────────────────────────────────
+FOOTER_QUOTES = [
+    ("“I used to trade the market.", "Now I build for it.”"),
+    ("“in code we trust,", "in markets we hunt”"),
+    ("“Narratives move prices.", "Math survives the tape.”"),
+    ("“Anyone can chase alpha.", "I engineer the edge.”"),
+    ("“Zero bloat, zero servers.", "Just compiled craft.”"),
+    ("“Built to run local.", "Shipped to outlast hype.”"),
+    ("“Four years reading charts.", "Now shipping the rails.”"),
+]
+
+
 def footer(t, W):
     narrow = W == NARROW
     pad = pad_of(W)
@@ -927,42 +938,43 @@ def footer(t, W):
         f'<line x1="{mid + 22}" y1="20" x2="{W - pad}" y2="20" stroke="{t["line"]}" stroke-width="1.5"/>',
         f'<rect x="-8" y="-8" width="16" height="16" rx="3" transform="translate({mid} 20) rotate(45)" fill="none" stroke="{t["accent"]}" stroke-width="2"/>',
     ]
-    q1a, q1b = "“I used to trade the market.", "Now I build for it.”"
-    q2a, q2b = "“in code we trust,", "in markets we hunt”"
-    if narrow:
-        clip_h = 80
-        q1_svg = (
-            f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q1a}</text>'
-            f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{q1b}</text>'
-        )
-        q2_svg = (
-            f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q2a}</text>'
-            f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{q2b}</text>'
-        )
-        y = 144
-    else:
-        clip_h = 48
-        q1_svg = (
-            f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q1a} '
-            f'<tspan font-weight="700" fill="{t["accent_text"]}">{q1b}</tspan></text>'
-        )
-        q2_svg = (
-            f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q2a} '
-            f'<tspan font-weight="700" fill="{t["accent_text"]}">{q2b}</tspan></text>'
-        )
-        y = 112
+    clip_h = 80 if narrow else 48
+    y = 144 if narrow else 112
+    slot = 5.0
+    dur = len(FOOTER_QUOTES) * slot
+    hold_end = 4.0 / dur * 100
+    out_end = 4.7 / dur * 100
+    in_start = (dur - 0.7) / dur * 100
+
+    groups, delays = [], []
+    for i, (qa, qb) in enumerate(FOOTER_QUOTES):
+        if narrow:
+            q_svg = (
+                f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{esc(qa)}</text>'
+                f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{esc(qb)}</text>'
+            )
+        else:
+            q_svg = (
+                f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{esc(qa)} '
+                f'<tspan font-weight="700" fill="{t["accent_text"]}">{esc(qb)}</tspan></text>'
+            )
+        groups.append(f'<g class="q q{i}">{q_svg}</g>')
+        d = 0 if i == 0 else -(dur - i * slot)
+        delays.append(f".q{i}{{animation-delay:{d:.0f}s}}")
+
     defs = f'<clipPath id="qclip"><rect x="0" y="42" width="{W}" height="{clip_h}"/></clipPath>'
     style = (
-        ".q1,.q2{will-change:transform,opacity}"
-        ".q1{animation:qf1 10s cubic-bezier(.4,0,.2,1) infinite}"
-        ".q2{opacity:0;animation:qf2 10s cubic-bezier(.4,0,.2,1) infinite}"
-        "@keyframes qf1{0%,40%{opacity:1;transform:translateY(0)}46%{opacity:0;transform:translateY(-7px)}94%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}"
-        "@keyframes qf2{0%,44%{opacity:0;transform:translateY(7px)}50%,90%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-7px)}}"
-        "@media (prefers-reduced-motion:reduce){.q1{animation:none;opacity:1;transform:none}.q2{animation:none;opacity:0}}"
+        f".q{{opacity:0;will-change:transform,opacity;animation:qf {dur:.0f}s cubic-bezier(.4,0,.2,1) infinite}}"
+        + "".join(delays)
+        + f"@keyframes qf{{0%,{hold_end:.2f}%{{opacity:1;transform:translateY(0)}}"
+        + f"{out_end:.2f}%{{opacity:0;transform:translateY(-7px)}}"
+        + f"{out_end + 0.5:.2f}%,{in_start:.2f}%{{opacity:0;transform:translateY(7px)}}"
+        + "100%{opacity:1;transform:translateY(0)}}"
+        + "@media (prefers-reduced-motion:reduce){.q{animation:none;opacity:0}.q0{opacity:1;transform:none}}"
     )
-    body.append(f'<g clip-path="url(#qclip)"><g class="q1">{q1_svg}</g><g class="q2">{q2_svg}</g></g>')
+    body.append(f'<g clip-path="url(#qclip)">{"".join(groups)}</g>')
     body.append(f'<text x="{mid}" y="{y}" text-anchor="middle" class="s" font-size="{LABEL}" fill="{t["muted"]}">Built in Indonesia · masterputra.tech · Shipped on-chain</text>')
-    label = "I used to trade the market. Now I build for it. / In code we trust, in markets we hunt. Built in Indonesia."
+    label = " / ".join(f"{qa} {qb}".strip("“”") for qa, qb in FOOTER_QUOTES) + ". Built in Indonesia."
     return svg_doc(W, y + 20, label, "".join(body), style=style, defs=defs)
 
 

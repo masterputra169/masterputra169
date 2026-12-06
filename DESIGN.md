@@ -10,7 +10,7 @@ Reading this as: a developer profile for recruiters, quant/Web3 engineers, and c
 
 - **ENERGY 2**: one clear focal point (`MasterPutra.` plus the live BTC/USD 15m candlestick panel); every other card uses calm, structured Swiss hierarchy.
 - **RHYTHM 2**: a unified card language broken purposefully by the Featured `01` system pipeline card (`Polymarket BTC 15m`), the two-column `BLOCK #5` Milestones & Credentials card, and the `Stats` activity card.
-- **MOTION 2**: deliberate restraint. Cards, charts, and badges stay static; motion is reserved for two owner-approved elements: (1) the Signal-Orange contribution snake (`Platane/snk`) under Activity, and (2) the footer's `10s` CSS crossfade + subtle `7px` masked vertical glide between `“I used to trade the market. Now I build for it.”` and `“in code we trust, in markets we hunt”` (with `@media (prefers-reduced-motion: reduce)` fallback).
+- **MOTION 2**: deliberate restraint. Cards, charts, and badges stay static; motion is reserved for two owner-approved elements: (1) the Signal-Orange contribution snake (`Platane/snk`) under Activity, and (2) the footer's `35s` CSS crossfade + subtle `7px` masked vertical glide cycling through all 7 signature quotes (`5s` each, with `@media (prefers-reduced-motion: reduce)` fallback).
 
 ## Identity
 
