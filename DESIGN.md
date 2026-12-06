@@ -1,60 +1,64 @@
 # DESIGN.md
 
-Design direction for the profile README and every image `scripts/build.py` draws. Drafted from the existing design during the antislop pass of 2026-11-09; the owner should confirm or edit it.
+Design direction for the `masterputra169` GitHub profile README and every image `scripts/build.py` draws. Reconstructed using `nextlevelbuilder/ui-ux-pro-max-skill` (Swiss Terminal + Obsidian/Warm Paper parity) and unified with `masterputra.tech`.
+
+See also [design-system/masterputra-github-profile/MASTER.md](design-system/masterputra-github-profile/MASTER.md).
 
 ## Read
 
-Reading this as: a developer profile for recruiters, collaborators and other builders, in the visual language of a trading dashboard, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
+Reading this as: a developer profile for recruiters, quant/Web3 engineers, and collaborators, in the visual language of a Swiss trading ledger, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
 
-- **ENERGY 2**: one loud moment (the gradient name and the live BTC chart), everything else calm.
-- **RHYTHM 2**: one consistent card language, broken by the featured project (the only card with a product flow) and the stats card.
-- **MOTION 1**: nothing moves. GitHub serves every image as `<img>`, and browsers do not pass `prefers-reduced-motion` into image documents, so any animation would ignore that setting. The chart already reads as live because its data is refreshed every 15 minutes.
+- **ENERGY 2**: one clear focal point (`MasterPutra.` plus the live BTC/USD 15m candlestick panel); every other card uses calm, structured Swiss hierarchy.
+- **RHYTHM 2**: a unified card language broken purposefully by the Featured `01` system pipeline card (`Polymarket BTC 15m`), the two-column `BLOCK #5` Experience & Credentials card, and the `Stats` activity card.
+- **MOTION 1**: nothing moves. GitHub serves every SVG inside `<img>`, and browsers do not forward `prefers-reduced-motion` into image documents. All CSS/SMIL animations and the looping contribution snake are removed so every element honors `MOTION 1`.
 
 ## Identity
 
-- **Focal point:** the name plus the live BTC/USD 15m panel. It is the one thing on the page no other profile has, and it states the "market side of crypto" story without a sentence.
-- **Motif:** market data rendered honestly: candles, an EMA line, a real time axis, and a source and timestamp under every live number.
-- **Voice:** plain, specific, sentence case. No uppercase tracking labels, no terminal costume.
+- **Focal point:** `MasterPutra.` in crisp `IBM Plex Sans 700` with a Signal Orange period, paired with a live BTC/USD 15m candle panel. It communicates the "market side of crypto to production builder" story immediately.
+- **Motif:** market and engineering data rendered honestly: hollow bullish vs solid bearish OHLC candles, EMA 9 line, real WIB time axis, source + timestamp under every live figure, and numbered ledger blocks (`BLOCK #0`, `01..05`, `BLOCK #5`).
+- **Voice:** plain, specific, concise. Sentence case for prose and titles; `JetBrains Mono` strictly for machine telemetry, indices, dates, and tags. Zero em-dashes.
 
 ## Color
 
-Two core colors on a neutral base, defined in `THEMES`:
+Unified `masterputra.tech` Obsidian & Warm Paper base with a single Signal Orange focal accent, defined in `THEMES`:
 
 | Token | Dark | Light | Why |
 |---|---|---|---|
-| `cyan` | #22d3ee | #0e7490 | Primary: data (EMA, activity bars, flow dots, top language) |
-| `violet` | #c084fc | #9333ea | Secondary: only in the name gradient and the second language |
-| `mint` / `rose` | #34d399 / #fb7185 | #059669 / #be123c | Semantic only: price up/down and the "Live" status |
-| neutrals | `text`, `muted`, `line`, `n1`, `n2` | | Everything else |
+| `bg1` / `panel` | `#07080a` / `#0d0e11` | `#ffffff` / `#ffffff` | Obsidian dark & clean paper base |
+| `bg2` / `chip` | `#0d0e11` / `#14161b` | `#f7f6f2` / `#f4f3ee` | Warm subtle surface stepping |
+| `accent` / `accent_text` | `#ff6a1f` / `#ff7a36` | `#c2410c` / `#c2410c` | Signal Orange: hero period, index codes, EMA 9, activity bars, primary Connect CTA, footer highlight |
+| `amber` | `#f5b83d` | `#b45309` | Second language bar segment only |
+| `mint` / `mint_text` | `#22c55e` / `#4ade80` | `#16a34a` / `#146c36` | Semantic only: bullish candles, positive 6h delta, Live status |
+| `rose` / `rose_text` | `#ef4444` / `#f87171` | `#dc2626` / `#b91c1c` | Semantic only: bearish candles, negative 6h delta |
+| neutrals | `bright`, `text`, `muted`, `line`, `line2`, `n1`, `n2`, `dim` | | Everything else |
 
-- The cyan to violet gradient appears once, on the name, because the name is the focal point. Nowhere else.
-- No glow, no radial orbs, no dot-grid backgrounds, no colored card edges: cards are distinguished by content, not by an arbitrary color each.
-- Every text color clears WCAG AA (4.5:1) against the panel, chip and GitHub page background in both themes. `dim`, `n1` and `n2` are for lines and bars only.
+- No cyan-to-violet gradients, no radial orbs, no dot-grid textures, no colored left border strips.
+- Every text color clears WCAG AA (>= 4.5:1) against panel, chip, `bg1`, `bg2`, and GitHub's `#0d1117` / `#ffffff` page backgrounds in both themes. `dim`, `n1`, and `n2` are non-text bar/rule tones.
 
 ## Typography
 
-- **Inter** for all text: it stays legible at the small sizes an image is scaled down to, and its tabular figures keep prices and counts aligned.
-- **JetBrains Mono** only for market and machine data (pair, price change, time axis, data source, username, token names in the flow): monospace marks "this is data", as on a trading terminal.
-- Minimum drawn size is 19 units (`LABEL`). Each layout is shown at roughly 0.6× to 1.5×, so no text renders below about 11px.
+- **IBM Plex Sans** (`400`, `500`, `600`, `700`) for headings, card titles, descriptions, and KPI counters: crisp readability at 0.6x to 1.5x scale with tabular numerals.
+- **JetBrains Mono** (`400`, `500`, `700`) only for ledger metadata (`BLOCK #0`, `01..05`, `BTC/USD · 15m`, `▲ +...%`, WIB timestamps, version pill, dates, language percentages).
+- Minimum drawn size is `19` units (`LABEL`), rendering >= `11.5px` on 360px+ screens.
 
 ## Layout
 
-- Two layouts per image: `WIDE` (960 units) for viewports of 1012px and up, `NARROW` (480 units) below. README.md picks one with `<source media="(max-width: 1011px)">`. The breakpoint is where GitHub moves the profile sidebar, which is where the README width jumps.
-- Narrow layouts stack: the chart moves under the name, KPI tiles go 2 by 2, chips wrap.
-- Every project card is full width and its own link. Two cards side by side could not collapse on a phone, because the `width` attribute on `<img>` cannot change with the screen.
-- Section titles are real Markdown headings so screen readers, the GitHub outline and translation can use them.
-- Radius: 7 for chips, tags and badges, 10 to 12 for rows and tiles, 16 to 20 for panels. Nothing is a full pill.
+- Two layouts per major SVG: `WIDE` (960 units) for viewports >= 1012px, `NARROW` (480 units) below. `README.md` switches with `<source media="(max-width: 1011px)">`.
+- Narrow layouts stack: BTC chart stacks under identity, pipeline stages stack under description, `BLOCK #5` stacks Certificates under Experience, KPI tiles arrange 2x2, chips wrap cleanly.
+- Every project card and the Experience card are full width and wrapped in their own `<a>` link.
+- Section titles remain real Markdown headings (`## About`, `## Selected work`, `## Experience & credentials`, `## Stack`, `## Activity`, `## Connect`) for screen readers and GitHub's outline.
+- Radii: `7` for chips, tags, and status badges; `9` for Connect buttons; `10` to `12` for pipeline rows, KPI tiles, and chart frame; `16` to `20` for outer card/hero shells.
 
 ## Components and their reasons
 
-- **Arrow on each card:** the whole card is a link to its repo, and the arrow is the only visual cue that an image is clickable.
-- **"Live" badge:** shown only on projects with a deployed site. The dot is static: the state is real, so it does not need motion to be noticed.
-- **"How it works" on DollarKilat:** three steps because the product flow really is three steps (client pays USDC, Solana settles, spend through QRIS).
-- **Connect buttons:** drawn by `build.py` and placed with `height="48"`, so each keeps a 48px tap target at every screen width.
-- **Demo data:** if every live source and the cache fail, the header and stats say "Demo data" instead of showing invented numbers as real.
+- **Accessible Candlesticks:** bullish candles use hollow bodies (`fill=panel`, `stroke=mint`) and bearish candles use solid filled bodies (`fill=rose`), plus explicit `▲` / `▼` arrows on the 6h percentage so direction never depends on color alone.
+- **Arrow on each card:** the `38x38` top-right arrow is the visual affordance that the card links to a repository or CV page.
+- **"Live" vs Release badge:** `"Live"` (static mint dot) appears only on deployed web surfaces (`Polymarket BTC 15m` study portal and `DollarKilat`). Desktop releases use a neutral mono tag (`v0.7.0` on `MediaVault`).
+- **System Pipeline on Polymarket BTC 15m:** three numbered steps (`01 6 WS Feeds`, `02 67-Feat ML`, `03 CLOB V2`) reflecting the real 20 Hz architecture.
+- **Connect buttons:** drawn by `scripts/build.py` at `height="48"` with uniform `16x16` geometric stroke SVG icons (no emojis) and an orange border distinguishing the primary `masterputra.tech` link.
+- **Demo data:** if live feeds and cache fail, header and stats explicitly display `"Demo data, live feed unavailable"` / `"Demo data, GitHub API unavailable"`.
 
 ## Known platform limits
 
-- GitHub strips `style`, `fetchpriority` and `loading` from README HTML, so full-width images cannot reserve their height before they load (R-40). The page uses fewer images than before (no section-title images) to keep the shift small.
-- Images cannot show hover or focus states. GitHub's own link focus ring is the only focus indicator.
-- The contribution snake comes from Platane/snk and animates on a loop. It is the one moving element left; drop it from README.md to reach MOTION 1 fully.
+- GitHub strips `style`, `fetchpriority`, and `loading` from README HTML, so images cannot reserve aspect-ratio height prior to download.
+- Images inside GitHub Markdown cannot expose custom CSS hover or focus rings beyond GitHub's native link focus indicator.
