@@ -7,10 +7,10 @@
 - **Pattern:** Trust & Authority + Modular Portfolio Showcase
   - Flow: `Hero + Live BTC/USD Terminal` -> `About` -> `Selected Work (5 Flagships)` -> `Experience & Credentials` -> `Stack` -> `GitHub Activity` -> `Connect` -> `Footer`
 - **Style:** Minimalism & Swiss Style + Obsidian Dark / Warm Paper Light Parity
-- **Dials:** `ENERGY 2 / RHYTHM 2 / MOTION 1`
+- **Dials:** `ENERGY 2 / RHYTHM 2 / MOTION 2`
   - **ENERGY 2:** One clear focal point (`MasterPutra.` + live BTC/USD 15m candle terminal), calm Swiss surfaces everywhere else.
-  - **RHYTHM 2:** Consistent card grammar differentiated by hierarchy (Featured 2-column pipeline card `01 Polymarket BTC 15m`, 4 numbered project cards `02..05`, 2-column `BLOCK #5` Experience & Credentials card, `52-week` Activity + Top 4 Languages card).
-  - **MOTION 1:** Zero animation anywhere (`0` CSS animations, `0` SMIL `<animate>`, animated contribution snake removed) so every asset obeys `prefers-reduced-motion` inside GitHub `<img>` documents.
+  - **RHYTHM 2:** Consistent card grammar differentiated by hierarchy (Featured 2-column pipeline card `01 Polymarket BTC 15m`, 4 numbered project cards `02..05`, 2-column `BLOCK #5` Milestones & Credentials card, `52-week` Activity + Top 4 Languages card).
+  - **MOTION 2:** Cards, charts, and badges stay static; motion is limited to two intentional elements: the Signal-Orange contribution snake (`Platane/snk`) under Activity and the footer's `10s` CSS crossfade + `7px` masked vertical glide between both signature quotes (with `@media (prefers-reduced-motion: reduce)` fallback).
 
 ## 2. Color Tokens (WCAG AA >= 4.5:1 Verified)
 
@@ -60,5 +60,5 @@
 
 - No cyan-to-violet / purple AI gradients (`#22d3ee` / `#c084fc` removed).
 - No radial orbs, dot-grid patterns, or colored border strips.
-- No looping animations (`Platane/snk` snake removed).
+- No gratuitous UI jitter on project cards, metrics, or charts.
 - No em-dashes (`\u2014`) in README or SVGs.

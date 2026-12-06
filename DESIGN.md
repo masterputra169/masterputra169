@@ -6,11 +6,11 @@ See also [design-system/masterputra-github-profile/MASTER.md](design-system/mast
 
 ## Read
 
-Reading this as: a developer profile for recruiters, quant/Web3 engineers, and collaborators, in the visual language of a Swiss trading ledger, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
+Reading this as: a developer profile for recruiters, quant/Web3 engineers, and collaborators, in the visual language of a Swiss trading ledger, dial **ENERGY 2 / RHYTHM 2 / MOTION 2**.
 
 - **ENERGY 2**: one clear focal point (`MasterPutra.` plus the live BTC/USD 15m candlestick panel); every other card uses calm, structured Swiss hierarchy.
-- **RHYTHM 2**: a unified card language broken purposefully by the Featured `01` system pipeline card (`Polymarket BTC 15m`), the two-column `BLOCK #5` Experience & Credentials card, and the `Stats` activity card.
-- **MOTION 1**: nothing moves. GitHub serves every SVG inside `<img>`, and browsers do not forward `prefers-reduced-motion` into image documents. All CSS/SMIL animations and the looping contribution snake are removed so every element honors `MOTION 1`.
+- **RHYTHM 2**: a unified card language broken purposefully by the Featured `01` system pipeline card (`Polymarket BTC 15m`), the two-column `BLOCK #5` Milestones & Credentials card, and the `Stats` activity card.
+- **MOTION 2**: deliberate restraint. Cards, charts, and badges stay static; motion is reserved for two owner-approved elements: (1) the Signal-Orange contribution snake (`Platane/snk`) under Activity, and (2) the footer's `10s` CSS crossfade + subtle `7px` masked vertical glide between `“I used to trade the market. Now I build for it.”` and `“in code we trust, in markets we hunt”` (with `@media (prefers-reduced-motion: reduce)` fallback).
 
 ## Identity
 
