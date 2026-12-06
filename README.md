@@ -147,5 +147,5 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark-narrow.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-light.svg" />
-  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. / In code we trust, in markets we hunt. Built in Indonesia." />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. / In code we trust, in markets we hunt / Narratives move prices. Math survives the tape. / Anyone can chase alpha. I engineer the edge. / Zero bloat, zero servers. Just compiled craft. / Built to run local. Shipped to outlast hype. / Four years reading charts. Now shipping the rails. Built in Indonesia." />
 </picture>
