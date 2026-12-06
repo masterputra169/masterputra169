@@ -5,9 +5,10 @@ Runs every 15 minutes in GitHub Actions (.github/workflows/build.yml) and writes
   header-{dark,light}[-narrow].svg       live BTC/USD 15m panel (Coinbase -> Kraken -> cache)
   stats-{dark,light}[-narrow].svg        GitHub activity card (GraphQL -> cache)
   card-*-{dark,light}[-narrow].svg       5 flagship project cards
-  experience-{dark,light}[-narrow].svg   Experience, education & certificates
+  experience-{dark,light}[-narrow].svg   Milestones, hackathons & certificates
   stack-, footer-                        static sections
   connect-*-{dark,light}.svg             48px-tall link buttons
+  badge-forks.svg                        20px flat-square total forks badge
 
 Every section image comes in two layouts: WIDE (960 units) for viewports >=1012px and
 NARROW (480 units) for anything smaller; README.md picks one with <source media>.
@@ -361,7 +362,7 @@ def fetch_stats() -> dict | None:
     try:
         u = gql(
             """query($l:String!){user(login:$l){createdAt followers{totalCount}
-          repositories(ownerAffiliations:OWNER,isFork:false,first:100,privacy:PUBLIC){totalCount nodes{name stargazerCount
+          repositories(ownerAffiliations:OWNER,isFork:false,first:100,privacy:PUBLIC){totalCount nodes{name stargazerCount forkCount
             languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}""",
             {"l": USER},
         )["user"]
@@ -383,8 +384,14 @@ def fetch_stats() -> dict | None:
                     days[d["date"]] = d["contributionCount"]
         langs: dict[str, int] = {}
         stars = 0
+        forks = 0
+        forked_repos = 0
         for r in u["repositories"]["nodes"]:
             stars += r["stargazerCount"]
+            fc = r.get("forkCount", 0)
+            forks += fc
+            if fc > 0:
+                forked_repos += 1
             if r["name"] in EXCLUDE_REPOS:
                 continue
             for e in r["languages"]["edges"]:
@@ -394,6 +401,8 @@ def fetch_stats() -> dict | None:
             "followers": u["followers"]["totalCount"],
             "repos": u["repositories"]["totalCount"],
             "stars": stars,
+            "forks": forks,
+            "forked_repos": forked_repos,
             "langs": langs,
             "days": dict(sorted(days.items())),
             "fetched": now.isoformat(),
@@ -418,6 +427,8 @@ def mock_stats() -> dict:
         "followers": 6,
         "repos": 16,
         "stars": 8,
+        "forks": 8,
+        "forked_repos": 4,
         "langs": {"TypeScript": 5091556, "JavaScript": 3874090, "Rust": 1704094, "Python": 961245, "CSS": 159036},
         "days": days,
         "fetched": "2026-12-06T04:00:00+00:00",
@@ -470,7 +481,7 @@ def header(t, btc, W):
     y = pad + 18
     left = [
         f'<rect x="{pad}" y="{y - 11}" width="8" height="8" rx="2" fill="{t["accent"]}"/>',
-        f'<text x="{pad + 16}" y="{y}" class="m" font-size="{LABEL}" font-weight="500" fill="{t["muted"]}">BLOCK #0 · KEDIRI · BUILDER ARC</text>',
+        f'<text x="{pad + 16}" y="{y}" class="m" font-size="{LABEL}" font-weight="500" fill="{t["muted"]}">BLOCK #0 · INDONESIA · BUILDER ARC</text>',
     ]
 
     # Display name with single Signal Orange period
@@ -502,7 +513,7 @@ def header(t, btc, W):
 
     # Current status footer inside left column
     sy = left_bottom + 26
-    status_lines = wrap("Intern @ PLN UP3 Kediri · UDINUS Informatics", LABEL, col - 18, 500)
+    status_lines = wrap("Indonesia · Open-source Web3, Quant & Rust", LABEL, col - 18, 500)
     left.append(f'<circle cx="{pad + 5}" cy="{sy - 6}" r="4.5" fill="{t["mint"]}"/>')
     left.append(lines_svg(status_lines, pad + 18, sy, LABEL, 25, t["muted"], weight=500))
     left_bottom = sy + 25 * (len(status_lines) - 1) + 6
@@ -689,10 +700,10 @@ def card(t, p, W):
 
 # ── experience & credentials ─────────────────────────────────────────────────
 EXPERIENCE = [
-    ("Sep–Dec 2026 · Now", "PLN UP3 Kediri", "Intern · 3-month industrial internship", True),
+    ("2025–Present", "Independent Quant & Rust Builder", "Polymarket ML bots, pure-Rust desktop apps & MCP", True),
     ("Jul–Aug 2026", "Indonesia Web3 Hackathon 2026", "Online workshops: Solidity, Web3, AI x Web3", False),
     ("Apr–May 2026", "Colosseum Frontier & Superteam ID", "Hackathon builder · DollarKilat Solana PWA", False),
-    ("2023–Present", "Universitas Dian Nuswantoro (UDINUS)", "B.Sc. Informatics · BTC forecasting thesis", False),
+    ("2022–Present", "Crypto Market & On-Chain Builder Arc", "Trader, alpha hunter & Solana/EVM LP", False),
 ]
 
 CERTIFICATES = [
@@ -704,7 +715,7 @@ CERTIFICATES = [
 
 
 def experience_card(t, W):
-    """BLOCK #5: two-column Experience & Education + Certificates card on WIDE; stacked on NARROW."""
+    """BLOCK #5: two-column Milestones & Hackathons + Certificates card on WIDE; stacked on NARROW."""
     narrow = W == NARROW
     pad = pad_of(W)
     inner = W - 2 * pad
@@ -712,10 +723,10 @@ def experience_card(t, W):
     out = [top]
     col_start = y + 36
 
-    # Left column: Experience & Education timeline
+    # Left column: Milestones & Hackathons timeline
     lx = pad
     lw = inner if narrow else 420
-    out.append(f'<text x="{lx}" y="{col_start}" class="s" font-size="{LABEL}" font-weight="600" fill="{t["bright"]}">Experience &amp; Education</text>')
+    out.append(f'<text x="{lx}" y="{col_start}" class="s" font-size="{LABEL}" font-weight="600" fill="{t["bright"]}">Milestones &amp; Hackathons</text>')
     ey = col_start + 30
     rail_x = lx + 7
     rail_top = ey - 10
@@ -770,7 +781,7 @@ def experience_card(t, W):
         out.append(f'<line x1="482" y1="{col_start - 14}" x2="482" y2="{v_bot}" stroke="{t["line"]}" stroke-width="1.5"/>')
 
     H = max(left_bottom, right_bottom) + pad
-    alt = "Experience and education: PLN UP3 Kediri intern, Indonesia Web3 Hackathon 2026, Colosseum Frontier and Superteam ID, UDINUS Informatics. Certificates: Indonesia Web3 Hackathon 2026, ASEAN Data Science Explorers 2026, IBM Cloud Computing, IBM Supervised ML Classification."
+    alt = "Milestones and hackathons: Independent Quant and Rust Builder, Indonesia Web3 Hackathon 2026, Colosseum Frontier and Superteam ID, Crypto Market and On-Chain Builder Arc. Certificates: Indonesia Web3 Hackathon 2026, ASEAN Data Science Explorers 2026, IBM Cloud Computing, IBM Supervised ML Classification."
     return svg_doc(W, H, alt, shell(t, W, H) + "".join(out))
 
 
@@ -828,11 +839,13 @@ def stats_card(t, s, W):
     else:
         out.append(f'<text x="{W - pad}" y="{y}" text-anchor="end" class="s" font-size="{LABEL}" fill="{t["muted"]}">{esc(updated)}</text>')
 
+    forks = s.get("forks", 0)
+    forked_repos = s.get("forked_repos", 0)
     kpis = [
         ("Contributions", f"{total:,}", "", f"since {since}"),
-        ("Current streak", f"{cur}", " days", f"{fmt_day(cs)} – {fmt_day(ce)}" if cur else "none right now"),
-        ("Longest streak", f"{best}", " days", f"{fmt_day(bs)} – {fmt_day(be)}" if best else "none yet"),
+        ("Longest streak", f"{best}", " days", f"current {cur}d" if cur else (f"{fmt_day(bs)} – {fmt_day(be)}" if best else "none yet")),
         ("Stars earned", f"{s['stars']}", "", f"{s['repos']} public repos"),
+        ("Forks earned", f"{forks:,}", "", f"across {forked_repos} repos" if forked_repos else "across public repos"),
     ]
     cols, gap, th = (2 if narrow else 4), 12, 128
     tile_w = (W - 2 * pad - gap * (cols - 1)) / cols
@@ -898,7 +911,7 @@ def stats_card(t, s, W):
         f'<clipPath id="lc"><rect x="{lx}" y="{ly + 20}" width="{lw}" height="12" rx="6"/></clipPath><g clip-path="url(#lc)">{"".join(seg)}</g>' + "".join(legend)
     )
     H = max(by, ly + 66 + (len(top) - 1) * 30 + 6) + pad
-    label = f"GitHub activity: {total:,} contributions, current streak {cur} days, longest {best} days, {s['stars']} stars"
+    label = f"GitHub activity: {total:,} contributions, current streak {cur} days, longest {best} days, {s['stars']} stars, {forks} forks"
     if s.get("demo"):
         label += " (demo data)"
     return svg_doc(W, H, label, shell(t, W, H, 20) + "".join(out))
@@ -927,8 +940,24 @@ def footer(t, W):
             f'<tspan font-weight="700" fill="{t["accent_text"]}">{b}</tspan></text>'
         )
         y = 112
-    body.append(f'<text x="{mid}" y="{y}" text-anchor="middle" class="s" font-size="{LABEL}" fill="{t["muted"]}">Kediri, Indonesia · masterputra.tech · Built in public</text>')
-    return svg_doc(W, y + 20, "I used to trade the market. Now I build for it. Kediri, Indonesia.", "".join(body))
+    body.append(f'<text x="{mid}" y="{y}" text-anchor="middle" class="s" font-size="{LABEL}" fill="{t["muted"]}">Built in Indonesia · masterputra.tech · Shipped on-chain</text>')
+    return svg_doc(W, y + 20, "I used to trade the market. Now I build for it. Built in Indonesia.", "".join(body))
+
+
+def badge_forks(forks: int) -> str:
+    """20px flat-square badge matching shields.io metric strip in README.md."""
+    lbl = "FORKS"
+    val = f"{forks:,}"
+    lw = round(tw(lbl, 11, 500) + 18)
+    rw = round(tw(val, 11, 700) + 16)
+    w = lw + rw
+    body = (
+        f'<rect width="{lw}" height="20" fill="#0d0e11"/>'
+        f'<rect x="{lw}" width="{rw}" height="20" fill="#33343a"/>'
+        f'<text x="{lw / 2:.1f}" y="14" text-anchor="middle" class="s" font-size="11" font-weight="500" letter-spacing=".4" fill="#ffffff">{lbl}</text>'
+        f'<text x="{lw + rw / 2:.1f}" y="14" text-anchor="middle" class="s" font-size="11" font-weight="700" fill="#ffffff">{esc(val)}</text>'
+    )
+    return svg_doc(w, 20, f"Forks: {val}", body)
 
 
 # ── connect buttons ──────────────────────────────────────────────────────────
@@ -1044,7 +1073,7 @@ def main():
     (out / "data/btc.json").write_text(json.dumps(btc))
     (out / "data/stats.json").write_text(json.dumps(stats))
 
-    files = {}
+    files = {"badge-forks.svg": badge_forks(stats.get("forks", 0))}
     for name, t in THEMES.items():
         for suffix, W in (("", WIDE), ("-narrow", NARROW)):
             files[f"header-{name}{suffix}.svg"] = header(t, btc, W)

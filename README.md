@@ -1,5 +1,6 @@
 <div align="center">
 
+<p>
 <a href="https://masterputra.tech"><picture>
   <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/header-dark-narrow.svg" />
   <source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/header-light-narrow.svg" />
@@ -8,20 +9,22 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/header-light.svg" />
   <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/header-dark.svg" width="100%" alt="MasterPutra: Timotius Kusuma Wardana Putra, Web3, Quant ML & Pure Rust developer, with a live BTC/USD 15-minute chart" />
 </picture></a>
+</p>
 
 <p>
   <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fmasterputra169&label=PROFILE%20VIEWS&labelColor=%230d0e11&countColor=%23ff6a1f&style=flat-square" alt="Profile views" />
   <img src="https://img.shields.io/github/followers/masterputra169?label=FOLLOWERS&style=flat-square&labelColor=0d0e11&color=ff6a1f" alt="Followers" />
   <img src="https://img.shields.io/github/stars/masterputra169?label=STARS&style=flat-square&labelColor=0d0e11&color=33343a" alt="Stars" />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/badge-forks.svg" height="20" alt="Forks" />
 </p>
 
 </div>
 
 ## About
 
-I'm **Timotius Kusuma Wardana Putra** ([masterputra.tech](https://masterputra.tech)), a Web3, Quant ML, and Pure-Rust developer from Kediri, Indonesia. I came into engineering from the market side of crypto (`trader -> airdrop hunter -> alpha hunter -> builder`), which shapes what I ship: quantitative trading systems built to survive live orderbooks, local-first Rust desktop tools, and wallet-native payment apps.
+I'm **Timotius Kusuma Wardana Putra** ([masterputra.tech](https://masterputra.tech)), a Web3, Quant ML, and Pure-Rust developer from Indonesia. I came into engineering from the market side of crypto (`trader -> airdrop hunter -> alpha hunter -> builder`), which shapes what I ship: quantitative trading systems built to survive live orderbooks, local-first Rust desktop tools, and wallet-native payment apps.
 
-- **Currently:** Intern at **PLN UP3 Kediri** (Sep–Dec 2026) and final-year Informatics Engineering student at **Universitas Dian Nuswantoro (UDINUS)** researching Bitcoin daily close forecasting (XGBoost vs LSTM, pre & post spot ETF)
+- **Researching:** Bitcoin daily close forecasting (XGBoost vs LSTM on technical + on-chain features, pre & post spot ETF) and live prediction-market microstructure
 - **Shipping:** [Polymarket BTC 15m](https://github.com/masterputra169/polymarket-btc-15-minutes) (20 Hz quant bot + [live study portal](https://poly15-study.dollarkilat.xyz)), [DollarKilat](https://dollarkilat.xyz) (Solana USDC-to-QRIS PWA), [BookmarkMaster](https://github.com/masterputra169/BookmarkMaster), and [MediaVault](https://github.com/masterputra169/MediaVault)
 - **Explore:** [masterputra.tech](https://masterputra.tech) · [Curriculum Vitae](https://masterputra.tech/cv/) · [Certificates](https://masterputra.tech/certificates/)
 - **Ask me about:** Prediction markets · Quant ML · Pure-Rust desktop & MCP servers · Solana / EVM dApps
@@ -94,7 +97,7 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/experience-dark-narrow.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/experience-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/experience-light.svg" />
-  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/experience-dark.svg" width="100%" alt="Experience and education: Intern at PLN UP3 Kediri (Sep-Dec 2026), Indonesia Web3 Hackathon 2026, Colosseum Frontier and Superteam ID, UDINUS B.Sc. Informatics. Certificates: Indonesia Web3 Hackathon 2026, ASEAN Data Science Explorers 2026, IBM Cloud Computing, IBM Supervised ML Classification." />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/experience-dark.svg" width="100%" alt="Milestones and hackathons: Independent Quant and Rust Builder, Indonesia Web3 Hackathon 2026, Colosseum Frontier and Superteam ID, Crypto Market and On-Chain Builder Arc. Certificates: Indonesia Web3 Hackathon 2026, ASEAN Data Science Explorers 2026, IBM Cloud Computing, IBM Supervised ML Classification." />
 </picture></a>
 </p>
 
@@ -117,7 +120,7 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-dark-narrow.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-light.svg" />
-  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-dark.svg" width="100%" alt="GitHub activity: contributions, streaks, 52-week activity and top 4 languages" />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-dark.svg" width="100%" alt="GitHub activity: contributions, streaks, stars, forks, 52-week activity and top 4 languages" />
 </picture>
 
 ## Connect
@@ -138,5 +141,5 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark-narrow.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-light.svg" />
-  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. Kediri, Indonesia." />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. Built in Indonesia." />
 </picture>
