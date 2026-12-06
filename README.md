@@ -123,6 +123,12 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/stats-dark.svg" width="100%" alt="GitHub activity: contributions, streaks, stars, forks, 52-week activity and top 4 languages" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/github-contribution-grid-snake.svg" />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake" />
+</picture>
+
 ## Connect
 
 <p align="center">
@@ -141,5 +147,5 @@ More case studies & repositories: [masterputra.tech/work](https://masterputra.te
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark-narrow.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-light.svg" />
-  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. Built in Indonesia." />
+  <img src="https://raw.githubusercontent.com/masterputra169/masterputra169/output/footer-dark.svg" width="100%" alt="I used to trade the market. Now I build for it. / In code we trust, in markets we hunt. Built in Indonesia." />
 </picture>

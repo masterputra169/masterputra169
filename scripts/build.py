@@ -927,21 +927,43 @@ def footer(t, W):
         f'<line x1="{mid + 22}" y1="20" x2="{W - pad}" y2="20" stroke="{t["line"]}" stroke-width="1.5"/>',
         f'<rect x="-8" y="-8" width="16" height="16" rx="3" transform="translate({mid} 20) rotate(45)" fill="none" stroke="{t["accent"]}" stroke-width="2"/>',
     ]
-    a, b = "“I used to trade the market.", "Now I build for it.”"
+    q1a, q1b = "“I used to trade the market.", "Now I build for it.”"
+    q2a, q2b = "“in code we trust,", "in markets we hunt”"
     if narrow:
-        body.append(
-            f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{a}</text>'
-            f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{b}</text>'
+        clip_h = 80
+        q1_svg = (
+            f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q1a}</text>'
+            f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{q1b}</text>'
+        )
+        q2_svg = (
+            f'<text x="{mid}" y="72" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q2a}</text>'
+            f'<text x="{mid}" y="104" text-anchor="middle" class="s" font-size="24" font-weight="700" fill="{t["accent_text"]}">{q2b}</text>'
         )
         y = 144
     else:
-        body.append(
-            f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{a} '
-            f'<tspan font-weight="700" fill="{t["accent_text"]}">{b}</tspan></text>'
+        clip_h = 48
+        q1_svg = (
+            f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q1a} '
+            f'<tspan font-weight="700" fill="{t["accent_text"]}">{q1b}</tspan></text>'
+        )
+        q2_svg = (
+            f'<text x="{mid}" y="74" text-anchor="middle" class="s" font-size="24" fill="{t["text"]}">{q2a} '
+            f'<tspan font-weight="700" fill="{t["accent_text"]}">{q2b}</tspan></text>'
         )
         y = 112
+    defs = f'<clipPath id="qclip"><rect x="0" y="42" width="{W}" height="{clip_h}"/></clipPath>'
+    style = (
+        ".q1,.q2{will-change:transform,opacity}"
+        ".q1{animation:qf1 10s cubic-bezier(.4,0,.2,1) infinite}"
+        ".q2{opacity:0;animation:qf2 10s cubic-bezier(.4,0,.2,1) infinite}"
+        "@keyframes qf1{0%,40%{opacity:1;transform:translateY(0)}46%{opacity:0;transform:translateY(-7px)}94%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}"
+        "@keyframes qf2{0%,44%{opacity:0;transform:translateY(7px)}50%,90%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-7px)}}"
+        "@media (prefers-reduced-motion:reduce){.q1{animation:none;opacity:1;transform:none}.q2{animation:none;opacity:0}}"
+    )
+    body.append(f'<g clip-path="url(#qclip)"><g class="q1">{q1_svg}</g><g class="q2">{q2_svg}</g></g>')
     body.append(f'<text x="{mid}" y="{y}" text-anchor="middle" class="s" font-size="{LABEL}" fill="{t["muted"]}">Built in Indonesia · masterputra.tech · Shipped on-chain</text>')
-    return svg_doc(W, y + 20, "I used to trade the market. Now I build for it. Built in Indonesia.", "".join(body))
+    label = "I used to trade the market. Now I build for it. / In code we trust, in markets we hunt. Built in Indonesia."
+    return svg_doc(W, y + 20, label, "".join(body), style=style, defs=defs)
 
 
 def badge_forks(forks: int) -> str:
